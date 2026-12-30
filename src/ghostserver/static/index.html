@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostServer</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<main id="sign-in" hidden>
+  <form id="sign-in-form">
+    <h1>GhostServer</h1>
+    <p>Enter the admin or viewer code shown in the window where you started GhostServer.</p>
+    <label for="code">Sign-in code</label>
+    <input id="code" type="password" autocomplete="off" required>
+    <button class="primary">Sign in</button>
+    <p id="sign-in-error" class="error" role="alert"></p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <strong>GhostServer</strong>
+    <span id="network"></span>
+    <span id="scanned"></span>
+    <button id="scan" class="admin">Scan now</button>
+    <a id="report-link" href="/report.html">Download report</a>
+    <button id="sign-out">Sign out</button>
+  </header>
+  <main>
+    <p id="message" role="status"></p>
+    <section id="summary">
+      <h1 id="headline"></h1>
+      <p id="explanation"></p>
+      <p class="quiet" id="by"></p>
+    </section>
+
+    <div class="columns">
+      <section>
+        <h2>How an attacker could move</h2>
+        <div class="scroll"><svg id="map" viewBox="0 0 860 470" role="img" aria-label="Network map. The same steps are listed below."></svg></div>
+        <p class="legend"><span class="key taken"></span>Attacker can take it <span class="key ghost"></span>Forgotten
+          <span class="key safe"></span>Out of reach <span class="key off"></span>Not running</p>
+        <details><summary>Show each step</summary><ol id="steps"></ol></details>
+      </section>
+
+      <section>
+        <h2>Waiting for approval</h2>
+        <p class="quiet">Nothing is changed until an admin approves it. Every fix is checked by a new scan and undone if it causes a problem.</p>
+        <ul id="fixes"></ul>
+      </section>
+    </div>
+
+    <section>
+      <h2>Servers</h2>
+      <div class="scroll"><table><thead><tr><th>Server</th><th>Risk</th><th>Open ports</th><th>What we found</th></tr></thead><tbody id="hosts"></tbody></table></div>
+    </section>
+
+    <div class="columns">
+      <section>
+        <h2>Decided fixes</h2>
+        <ul id="history"></ul>
+        <p class="admin"><button id="undo">Undo last fix</button> <button id="reset">Reset practice network</button></p>
+      </section>
+      <section>
+        <h2>Activity log</h2>
+        <p class="quiet" id="audit-ok"></p>
+        <ol id="audit"></ol>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="confirm">
+  <h2 id="confirm-title"></h2>
+  <p id="confirm-text"></p>
+  <form method="dialog"><button value="no">Cancel</button> <button value="yes" class="primary" id="confirm-yes"></button></form>
+</dialog>
+</body>
+</html>
