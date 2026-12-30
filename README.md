@@ -11,8 +11,8 @@ Security people call these ideas *attack surface management* (finding every serv
 You need Python 3.11 or newer. Nothing else has to be installed.
 
 ```powershell
-git clone https://github.com/sujayvarma4-developer/ghostserver.git
-cd ghostserver
+git clone https://github.com/sujayvarma4-developer/Ghost-server.git
+cd Ghost-server
 $env:PYTHONPATH="src"
 python -m ghostserver demo
 ```
